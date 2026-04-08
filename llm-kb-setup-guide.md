@@ -8,10 +8,10 @@
 ## System Requirements
 
 - **OS:** Windows 10 (build 17763 or later) or Windows 11
-- **Terminal:** PowerShell 5.1 or later (built into Windows — search "PowerShell" in Start Menu)
+- **Terminal:** PowerShell 5.1 or later (built into Windows - search "PowerShell" in Start Menu)
 - **Account:** Claude Pro, Max, Teams, or Enterprise account (free tier does not include Claude Code)
 - **Internet:** Required for Claude Code API calls
-- **Corporate proxy / SSL inspection:** If your laptop runs Netskope, Zscaler, BlueCoat, or any SSL-intercepting agent, additional certificate steps are required — covered in Section 3
+- **Corporate proxy / SSL inspection:** If your laptop runs Netskope, Zscaler, BlueCoat, or any SSL-intercepting agent, additional certificate steps are required - covered in Section 3
 - **Disk space:** ~500MB free recommended
 - **RAM:** 8GB or more recommended
 
@@ -27,13 +27,13 @@
 | Claude Code | AI agent that runs in your terminal and processes the knowledge base |
 | Graphify | Claude Code skill that indexes your raw/ folder into a knowledge graph |
 
-> ℹ️ **All installations in this guide use `winget`** — the Windows Package Manager built into Windows 10/11. No manual downloads or installer wizards required. If `winget` is not available on your machine, install it by searching for "App Installer" in the Microsoft Store.
+> ℹ️ **All installations in this guide use `winget`** - the Windows Package Manager built into Windows 10/11. No manual downloads or installer wizards required. If `winget` is not available on your machine, install it by searching for "App Installer" in the Microsoft Store.
 
 ---
 
-## Section 1 — Verify Existing Prerequisites
+## Section 1 - Verify Existing Prerequisites
 
-Open PowerShell and run each command to check what is already installed. Note which ones return a version number and which throw an error — install only what is missing.
+Open PowerShell and run each command to check what is already installed. Note which ones return a version number and which throw an error - install only what is missing.
 
 ### 1.1 Check Python
 ```powershell
@@ -68,7 +68,7 @@ claude --version
 
 ---
 
-## Section 2 — Install Missing Prerequisites
+## Section 2 - Install Missing Prerequisites
 
 > ⚠️ **After every installation, close and reopen PowerShell before verifying.** Environment variables including PATH only refresh in a new terminal session. Verifying in the same window that ran the install will give a false "not found" error.
 
@@ -94,7 +94,7 @@ pip --version
 
 ### 2.2 Install Git for Windows
 
-**Purpose:** Git is required internally by Claude Code on Windows. Claude Code will fail to launch without it — this is not optional even if you do not use Git for version control.
+**Purpose:** Git is required internally by Claude Code on Windows. Claude Code will fail to launch without it - this is not optional even if you do not use Git for version control.
 
 ```powershell
 winget install Git.Git --source winget
@@ -109,7 +109,7 @@ git --version
 
 ### 2.3 Install Node.js LTS
 
-**Purpose:** Node.js runtime required by Claude Code. npm (Node Package Manager) is bundled with Node.js — no separate install needed.
+**Purpose:** Node.js runtime required by Claude Code. npm (Node Package Manager) is bundled with Node.js - no separate install needed.
 
 ```powershell
 winget install OpenJS.NodeJS.LTS --source winget
@@ -127,7 +127,7 @@ npm --version
 
 **Purpose:** The AI agent CLI that powers the knowledge base. Runs in your terminal, reads your files, and answers queries in plain English.
 
-> ⚠️ **Do not use the PowerShell one-liner installer (`iwr -useb https://claude.ai/install.ps1 | iex`) on corporate laptops.** SSL inspection tools like Netskope will block it with a `SELF_SIGNED_CERT_IN_CHAIN` error. Use winget instead — it is the recommended method on Windows.
+> ⚠️ **Do not use the PowerShell one-liner installer (`iwr -useb https://claude.ai/install.ps1 | iex`) on corporate laptops.** SSL inspection tools like Netskope will block it with a `SELF_SIGNED_CERT_IN_CHAIN` error. Use winget instead - it is the recommended method on Windows.
 
 ```powershell
 winget install Anthropic.ClaudeCode --source winget
@@ -148,7 +148,7 @@ Close and reopen PowerShell again, then retry `claude --version`.
 
 ### 2.5 Authenticate Claude Code
 
-**Purpose:** Link Claude Code to your Anthropic account via browser OAuth. Run this once — the token is saved and does not require repeated logins.
+**Purpose:** Link Claude Code to your Anthropic account via browser OAuth. Run this once - the token is saved and does not require repeated logins.
 
 > ⚠️ **If Chrome is not your default browser, set it explicitly before running `claude`.** Otherwise the auth tab may open in a browser that blocks the OAuth flow. Replace the path below if Chrome is installed in your user directory instead of Program Files.
 
@@ -161,7 +161,7 @@ A browser tab will open. Sign in with your Claude Pro/Max/Teams account and appr
 
 ---
 
-## Section 3 — Resolve Corporate SSL Inspection (Netskope / Zscaler)
+## Section 3 - Resolve Corporate SSL Inspection (Netskope / Zscaler)
 
 Skip this section if you are on a personal laptop without corporate security software.
 
@@ -199,7 +199,7 @@ Export-Certificate -Cert $cert -FilePath "$env:USERPROFILE\netskope-ca.cer" -Typ
 
 ### 3.3 Convert certificate to PEM format
 
-**Purpose:** Node.js requires PEM format — not the binary `.cer` format that Windows exports by default.
+**Purpose:** Node.js requires PEM format - not the binary `.cer` format that Windows exports by default.
 
 ```powershell
 certutil -encode "$env:USERPROFILE\netskope-ca.cer" "$env:USERPROFILE\netskope-ca.pem"
@@ -223,13 +223,13 @@ Expected output: the full path to your `netskope-ca.pem` file.
 
 ---
 
-## Section 4 — Create the Knowledge Base Folder Structure
+## Section 4 - Create the Knowledge Base Folder Structure
 
 ### 4.1 Create project folder
 
 **Purpose:** Create a dedicated folder for your knowledge base project.
 
-> ⚠️ **Replace `YOUR_USERNAME`, `YOUR_FOLDER`, and `YOUR-PROJECT-kb` with your actual values** before running. The example uses a OneDrive path — any local or OneDrive path works, but note that OneDrive will sync wiki files continuously in the background during indexing.
+> ⚠️ **Replace `YOUR_USERNAME`, `YOUR_FOLDER`, and `YOUR-PROJECT-kb` with your actual values** before running. The example uses a OneDrive path - any local or OneDrive path works, but note that OneDrive will sync wiki files continuously in the background during indexing.
 
 ```powershell
 $base = "C:\Users\YOUR_USERNAME\OneDrive\YOUR_FOLDER\YOUR-PROJECT-kb"
@@ -243,7 +243,7 @@ Verify:
 ```powershell
 Get-ChildItem $base
 ```
-Expected: three folders — `raw`, `wiki`, `outputs`.
+Expected: three folders - `raw`, `wiki`, `outputs`.
 
 ---
 
@@ -262,9 +262,9 @@ AI POCs\
 
 ---
 
-## Section 5 — Create CLAUDE.md Schema File
+## Section 5 - Create CLAUDE.md Schema File
 
-**Purpose:** The `CLAUDE.md` file tells Claude what your knowledge base is about, how to structure the wiki, and how to answer queries. It lives in the KB root folder — not inside `raw/`.
+**Purpose:** The `CLAUDE.md` file tells Claude what your knowledge base is about, how to structure the wiki, and how to answer queries. It lives in the KB root folder - not inside `raw/`.
 
 > ⚠️ **This file must be customized to your domain before use.** The template below is a starting point. Replace the domain description, key concepts, and internal source notes with your own project context. The quality of this file directly affects the quality of wiki output and query answers.
 
@@ -275,7 +275,7 @@ notepad "$base\CLAUDE.md"
 Paste and customize the following template:
 
 ```markdown
-# Knowledge Base — [YOUR PROJECT NAME]
+# Knowledge Base - [YOUR PROJECT NAME]
 
 ## Purpose
 This is a living technical knowledge base for [YOUR TEAM/PROJECT].
@@ -289,9 +289,9 @@ queries in plain English. Never modify raw/. Always write outputs to wiki/ or ou
 - [Regulatory context if applicable]
 
 ## Folder Structure
-- raw/       — Source material. Specs, PDFs, HTML exports, internal docs. Never modified.
-- wiki/      — LLM-maintained. Compiled summaries, concept pages, index.
-- outputs/   — Query answers, reports, briefings filed back here.
+- raw/       - Source material. Specs, PDFs, HTML exports, internal docs. Never modified.
+- wiki/      - LLM-maintained. Compiled summaries, concept pages, index.
+- outputs/   - Query answers, reports, briefings filed back here.
 
 ## Wiki Rules
 - Every wiki page starts with a one-paragraph plain-English summary.
@@ -318,11 +318,11 @@ queries in plain English. Never modify raw/. Always write outputs to wiki/ or ou
 
 ---
 
-## Section 6 — Install Graphify
+## Section 6 - Install Graphify
 
 ### 6.1 Install the Graphify Python package
 
-**Purpose:** Install Graphify — the tool that indexes your `raw/` folder into a knowledge graph.
+**Purpose:** Install Graphify - the tool that indexes your `raw/` folder into a knowledge graph.
 
 > ⚠️ **The PyPI package name is `graphifyy` with a double y.** The CLI command after install is still `graphify` (single y). Using the single-y package name installs a completely different unrelated package and Graphify will not work.
 
@@ -361,7 +361,7 @@ Expected: list of commands including `install`, `hook`, `claude`, `codex` etc.
 
 ---
 
-## Section 7 — Populate the raw/ Folder
+## Section 7 - Populate the raw/ Folder
 
 **Purpose:** Seed your `raw/` folder with source material. This is the only input the AI reads when building the wiki.
 
@@ -382,7 +382,7 @@ Expected: list of commands including `install`, `hook`, `claude`, `codex` etc.
 
 ### 7.1 Set the raw path variable
 
-> ⚠️ **Replace the path with your actual username and folder location.** You must set this variable at the start of every new PowerShell session where you run downloads — it does not persist between sessions.
+> ⚠️ **Replace the path with your actual username and folder location.** You must set this variable at the start of every new PowerShell session where you run downloads - it does not persist between sessions.
 
 ```powershell
 $raw = "C:\Users\YOUR_USERNAME\OneDrive\YOUR_FOLDER\YOUR-PROJECT-kb\raw"
@@ -394,7 +394,7 @@ $raw = "C:\Users\YOUR_USERNAME\OneDrive\YOUR_FOLDER\YOUR-PROJECT-kb\raw"
 
 **Purpose:** Pull public specification PDFs directly into `raw/` using `curl.exe`.
 
-> ⚠️ **Use `curl.exe` — not `curl`.** In PowerShell 5.1, typing `curl` runs `Invoke-WebRequest` (a built-in alias) which does not support the SSL flags needed on corporate laptops. Adding `.exe` forces the real curl binary.
+> ⚠️ **Use `curl.exe` - not `curl`.** In PowerShell 5.1, typing `curl` runs `Invoke-WebRequest` (a built-in alias) which does not support the SSL flags needed on corporate laptops. Adding `.exe` forces the real curl binary.
 
 > ⚠️ **On corporate laptops, always include both `--cacert` and `--ssl-no-revoke` flags.** Omitting `--cacert` causes a certificate trust error. Omitting `--ssl-no-revoke` causes a `CERT_TRUST_REVOCATION_STATUS_UNKNOWN` error even when the cert is correctly installed. Replace `netskope-ca.pem` with your actual cert filename if different.
 
@@ -424,7 +424,7 @@ Remove-Item "$raw\PAGENAME_files" -Recurse -Force
 
 ### 7.4 Verify raw/ contents
 
-**Purpose:** Confirm all files landed with reasonable file sizes. Any file showing `0 KB` is either an empty folder or a failed download — investigate before proceeding to indexing.
+**Purpose:** Confirm all files landed with reasonable file sizes. Any file showing `0 KB` is either an empty folder or a failed download - investigate before proceeding to indexing.
 
 ```powershell
 Get-ChildItem $raw | Select-Object Name, @{N='Size(KB)';E={[math]::Round($_.Length/1KB,1)}}
@@ -432,7 +432,7 @@ Get-ChildItem $raw | Select-Object Name, @{N='Size(KB)';E={[math]::Round($_.Leng
 
 ---
 
-## Section 8 — Build the Knowledge Graph
+## Section 8 - Build the Knowledge Graph
 
 ### 8.1 Launch Claude Code in your KB root
 
@@ -447,7 +447,7 @@ claude
 
 ---
 
-### 8.2 Run Graphify — initial full index
+### 8.2 Run Graphify - initial full index
 
 **Purpose:** First-time indexing of all files in `raw/`. Reads every file, extracts concepts and relationships, builds a persistent knowledge graph.
 
@@ -460,7 +460,7 @@ At the Claude Code prompt:
 
 ---
 
-### 8.3 Run Graphify — incremental update
+### 8.3 Run Graphify - incremental update
 
 **Purpose:** After adding new files to `raw/`, process only what is new or changed. Previously indexed files are skipped via SHA256 cache.
 
@@ -468,7 +468,7 @@ At the Claude Code prompt:
 /graphify ./raw --update
 ```
 
-> ℹ️ **If `--update` is interrupted** (e.g. token limit hit on a large file), run the same command again. The cache tracks what completed — it resumes from the interruption, not from scratch.
+> ℹ️ **If `--update` is interrupted** (e.g. token limit hit on a large file), run the same command again. The cache tracks what completed - it resumes from the interruption, not from scratch.
 
 ---
 
@@ -480,7 +480,7 @@ At the Claude Code prompt:
 | Adding 1 new spec PDF | 3,000–5,000 |
 | Adding 1 large internal `.docx` | 5,000–15,000 |
 | Re-run with no new files | Near zero |
-| Querying the wiki | Very cheap — reads compressed graph, not raw files |
+| Querying the wiki | Very cheap - reads compressed graph, not raw files |
 
 ---
 
@@ -498,9 +498,9 @@ graphify-out/
 
 ---
 
-## Section 9 — Query the Knowledge Base
+## Section 9 - Query the Knowledge Base
 
-### 9.1 Orientation query — run first each session
+### 9.1 Orientation query - run first each session
 
 **Purpose:** Confirm Claude is reading the graph correctly before running substantive queries.
 
@@ -512,7 +512,7 @@ What are the most important concepts in this knowledge base based on GRAPH_REPOR
 
 ### 9.2 Save responses to outputs/
 
-**Purpose:** File query answers back into the knowledge base. Ask Claude Code to write the file directly — no copy/paste needed.
+**Purpose:** File query answers back into the knowledge base. Ask Claude Code to write the file directly - no copy/paste needed.
 
 ```
 Save this response to outputs/DESCRIPTIVE-NAME.md
@@ -539,11 +539,11 @@ Claude Code shows `X% until auto-compact` in the corner of the terminal. This tr
 
 - **Under 80%:** No action needed
 - **Above 80%:** Save important outputs to disk before it compacts
-- **At 100%:** Claude Code auto-summarizes older context — your graph files and outputs on disk are always safe regardless
+- **At 100%:** Claude Code auto-summarizes older context - your graph files and outputs on disk are always safe regardless
 
 ---
 
-## Section 10 — Health Check
+## Section 10 - Health Check
 
 **Purpose:** Run before any important demo or after adding significant new content. Catches stale index entries, broken links, and coverage gaps.
 
@@ -572,7 +572,7 @@ Report findings and save the report to outputs/health-check.md
 | `CERT_TRUST_REVOCATION_STATUS_UNKNOWN` on curl | Missing `--ssl-no-revoke` flag | Add `--ssl-no-revoke` to all `curl.exe` commands |
 | `curl` not recognized or wrong behavior | Using `curl` alias not real binary | Use `curl.exe` with `.exe` suffix |
 | Office files skipped silently by Graphify | Office extras not installed | Run `pip install "graphifyy[office]"` |
-| `--update` interrupted by token limit | Large file hit context limit | Re-run same command — cache resumes from interruption |
+| `--update` interrupted by token limit | Large file hit context limit | Re-run same command - cache resumes from interruption |
 | `_files` folders appearing in `raw/` | Chrome companion folders from HTML save | Delete: `Remove-Item "$raw\FOLDERNAME_files" -Recurse -Force` |
 | Wrong Graphify package installed | Used single-y `graphify` by mistake | `pip uninstall graphify` then `pip install graphifyy` |
 
@@ -581,14 +581,14 @@ Report findings and save the report to outputs/health-check.md
 ## Folder Structure Reference
 
 ```
-YOUR-PROJECT-kb\                 ← KB root — always launch claude from here
+YOUR-PROJECT-kb\                 ← KB root - always launch claude from here
 ├── CLAUDE.md                    ← Domain schema, query rules, wiki instructions
-├── raw\                         ← Source material inbox — never edited after filing
+├── raw\                         ← Source material inbox - never edited after filing
 │   ├── public-spec.pdf
 │   ├── internal-architecture.docx
 │   ├── reference-links.md
 │   └── ...
-├── wiki\                        ← AI-maintained output — do not edit manually
+├── wiki\                        ← AI-maintained output - do not edit manually
 │   ├── index.md
 │   ├── gaps.md
 │   └── ...
@@ -596,7 +596,7 @@ YOUR-PROJECT-kb\                 ← KB root — always launch claude from here
 │   ├── query-onboarding-plan.md
 │   ├── health-check.md
 │   └── ...
-└── graphify-out\                ← Created by Graphify — do not modify
+└── graphify-out\                ← Created by Graphify - do not modify
     ├── graph.html
     ├── graph.json
     ├── GRAPH_REPORT.md
